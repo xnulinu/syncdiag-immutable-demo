@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: immutable-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-v1
+  template:
+    metadata:
+      labels:
+        app: demo-v1
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27.0
